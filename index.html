@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ogur Secondary School</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="wrap">
+<header><h1>Ogur Secondary School</h1>
+<div class="motto">Struggle With Hope</div>
+<div>Lira District, Along Lira-Kitgum Road</div>
+<h2>STUDENT REPORT CARD</h2></header>
+
+<div class="grid">
+<div><label>Student Name</label><input id="sname" oninput="calc()"></div>
+<div><label>Class</label><select id="cls" onchange="calc()">
+<option>S.1</option><option>S.2</option><option>S.3</option>
+<option>S.4</option><option>S.5</option><option>S.6</option></select></div>
+<div><label>Stream</label><input id="stream"></div>
+<div><label>Term</label><select id="term">
+<option>Term 1</option><option>Term 2</option><option>Term 3</option></select></div>
+<div><label>Year</label><input id="year" type="number" value="2026"></div>
+<div><label>Position</label><input id="pos" placeholder="5 out of 60"></div>
+</div>
+
+<p class="note"><b>Leave subjects not taken blank.</b></p>
+<table><thead><tr><th>Subject</th><th>MOT</th><th>EOT</th>
+<th>Average</th><th>Grade</th><th>Remark</th></tr></thead>
+<tbody id="rows"></tbody></table>
+
+<div class="summary">
+<div class="box">Total<br><span id="total">0</span></div>
+<div class="box">Overall Average<br><span id="overall">0</span></div>
+<div class="box">Grade / Points<br><span id="points">-</span></div>
+</div>
+
+<div class="grid">
+<div><label>Class Teacher Comment</label>
+<textarea id="ct" rows="3" oninput="this.dataset.manual=1"></textarea></div>
+<div><label>Headteacher Comment</label>
+<textarea id="ht" rows="3" oninput="this.dataset.manual=1"></textarea></div>
+<div><label>Next Term Begins</label><input id="next" type="date"></div>
+<div><label>Fees Balance UGX</label><input id="fees"></div>
+</div>
+
+<button onclick="saveStudent()">SAVE STUDENT</button>
+<div class="saved"><b>Saved Students: <span id="count">0</span></b>
+<div id="list"></div></div>
+<button onclick="printAll()">PRINT ALL SAVED</button>
+<button onclick="window.print()">PRINT THIS ONE</button>
+<button onclick="newStudent()">NEW STUDENT</button>
+<button onclick="clearAll()" style="background:#b91c1c">DELETE ALL SAVED</button>
+</div>
+<div id="printAll"></div>
+<script src="script.js"></script>
+</body></html>

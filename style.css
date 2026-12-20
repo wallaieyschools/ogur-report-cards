@@ -1,0 +1,40 @@
+body{font-family:Arial;margin:0;background:#eef2f7}
+.wrap{max-width:900px;margin:auto;background:#fff;padding:18px}
+header{text-align:center;border-bottom:4px double #14532d}
+h1{color:#14532d;text-transform:uppercase;margin:5px}
+.motto{font-style:italic;font-weight:bold}
+input,select,textarea{padding:8px;border:1px solid #aaa;border-radius:5px;width:100%;box-sizing:border-box}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+label{font-weight:bold;font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #555;padding:6px;text-align:center}
+th{background:#14532d;color:#fff}
+td:first-child{text-align:left;font-weight:bold}
+td input{border:0;text-align:center;padding:4px}
+.summary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.box{background:#dcfce7;padding:12px;text-align:center;border-radius:8px;font-weight:bold}
+button{background:#14532d;color:#fff;border:0;padding:13px;border-radius:7px;font-weight:bold;margin:6px 0;width:100%}
+.saved{background:#f0fdf4;border:1px solid #14532d;padding:10px;border-radius:8px;margin:10px 0}
+.saved button{width:auto;padding:5px 10px;margin:2px;background:#b91c1c}
+#printAll{display:none}
+@page{size:A4;margin:8mm}
+@media print{
+button,.note,.saved{display:none!important}
+body{background:#fff;font-size:11px}
+.wrap{padding:0;max-width:100%}
+h1{font-size:20px;margin:2px}
+h2{font-size:15px;margin:4px}
+.grid{gap:4px 10px;margin:6px 0}
+label{font-size:10px}
+input,select,textarea{border:0;padding:2px;font-size:11px}
+textarea{height:30px;resize:none}
+th,td{padding:2px 4px}
+td input{padding:1px}
+.summary{gap:6px;margin:6px 0}
+.box{padding:5px}
+.blank{display:none}
+body.all .wrap{display:none}
+body.all #printAll{display:block}
+.page{page-break-after:always;padding:0}
+.page header{text-align:center}
+}
