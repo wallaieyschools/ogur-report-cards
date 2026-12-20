@@ -149,3 +149,11 @@ document.body.classList.add("all");window.print();
 setTimeout(function(){document.body.classList.remove("all")},1000)
 }
 calc();renderList();
+var oldGetSaved=getSaved;
+getSaved=function(){
+var a=oldGetSaved();
+function avg(s){var t=0,c=0;s.subs.forEach(function(x){var v=parseFloat(x[3]);if(!isNaN(v)){t+=v;c++}});return c?t/c:0}
+var sorted=a.slice().sort(function(p,q){return avg(q)-avg(p)});
+a.forEach(function(s){s.pos=(sorted.indexOf(s)+1)+" out of "+a.length});
+return a;
+};
