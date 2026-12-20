@@ -157,3 +157,35 @@ var sorted=a.slice().sort(function(p,q){return avg(q)-avg(p)});
 a.forEach(function(s){s.pos=(sorted.indexOf(s)+1)+" out of "+a.length});
 return a;
 };
+
+
+var editIndex=-1;
+function renderList(){
+var a=getSaved();el("count").textContent=a.length;
+el("list").innerHTML=a.map(function(s,i){
+return "<div>"+(i+1)+". "+s.name+" ("+s.cls+") <button onclick='editStudent("+i+")'>Edit</button> <button onclick='delOne("+i+")'>Delete</button></div>"
+}).join("")
+}
+function editStudent(i){
+var s=getSaved()[i];editIndex=i;
+el("sname").value=s.name;el("cls").value=s.cls;el("stream").value=s.stream;el("term").value=s.term;el("year").value=s.year;el("pos").value=s.pos;el("ct").value=s.ct;el("ht").value=s.ht;el("next").value=s.next;el("fees").value=s.fees;
+if(typeof filterSubjects==="function")filterSubjects();
+document.querySelectorAll("#rows tr").forEach(function(r){r.querySelector(".m").value="";r.querySelector(".e").value=""});
+s.subs.forEach(function(x){
+document.querySelectorAll("#rows tr").forEach(function(r){
+if(r.cells[0].textContent.trim()===x[0].trim()){r.querySelector(".m").value=x[1];r.querySelector(".e").value=x[2]}
+})
+});
+calc();window.scrollTo(0,0);alert("Editing "+s.name+". Correct the marks, then tap Save Student to update.")
+}
+var oldSaveStudent=saveStudent;
+saveStudent=function(){
+if(editIndex<0){oldSaveStudent();return}
+if(!el("sname").value){alert("Enter student name");return}
+calc();
+var rows=[].slice.call(document.querySelectorAll("#rows tr")).filter(function(r){return r.style.display!=="none"});
+var subs=rows.map(function(r){return [r.cells[0].textContent,r.querySelector(".m").value,r.querySelector(".e").value,r.querySelector(".a").textContent,r.querySelector(".g").textContent,r.querySelector(".r").textContent]}).filter(function(x){return x[1]||x[2]});
+var s={name:el("sname").value,cls:el("cls").value,stream:el("stream").value,term:el("term").value,year:el("year").value,pos:el("pos").value,ct:el("ct").value,ht:el("ht").value,next:el("next").value,fees:el("fees").value,subs:subs};
+var a=getSaved();a[editIndex]=s;editIndex=-1;setSaved(a);alert("Updated "+s.name)
+};
+renderList();
